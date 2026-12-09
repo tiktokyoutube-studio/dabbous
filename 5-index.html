@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#FAF7F5" />
+<title>دبّوس</title>
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+
+<div class="splash" id="splash">
+  <div class="splash-mark">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M9 2.8h6a1 1 0 0 1 0 2h-.6v5.4l3 2.6a1 1 0 0 1-.7 1.7h-3.6v5.4a.8.8 0 0 1-1.6 0v-5.4H7.9a1 1 0 0 1-.7-1.7l3-2.6V4.8H9a1 1 0 0 1 0-2z"/>
+      </svg>
+  </div>
+  <div class="splash-name">دبّوس</div>
+  <div class="splash-tag">اجمع اللي بتحبه في مكان واحد</div>
+</div>
+
+<section class="screen" id="screen-setup" hidden>
+  <div class="setup-card">
+    <div class="setup-icon">!</div>
+    <h1>الإعداد ناقص</h1>
+    <p>التطبيق محتاج بيانات المشروع (الرابط والمفتاح) في ملف <code>config.js</code> قبل ما يشتغل.</p>
+    <pre id="setup-detail"></pre>
+  </div>
+</section>
+
+<section class="screen auth" id="screen-auth" hidden>
+  <div class="auth-top">
+    <div class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M9 2.8h6a1 1 0 0 1 0 2h-.6v5.4l3 2.6a1 1 0 0 1-.7 1.7h-3.6v5.4a.8.8 0 0 1-1.6 0v-5.4H7.9a1 1 0 0 1-.7-1.7l3-2.6V4.8H9a1 1 0 0 1 0-2z"/>
+      </svg>
+    </div>
+    <h1 class="auth-title">دبّوس</h1>
+    <p class="auth-sub">سجّل دخولك، وابدأ تجمع صورك وأفكارك في لوحات.</p>
+  </div>
+
+  <div class="seg" id="auth-seg">
+    <button class="seg-btn is-on" data-mode="signin" type="button">تسجيل الدخول</button>
+    <button class="seg-btn" data-mode="signup" type="button">حساب جديد</button>
+  </div>
+
+  <form class="form" id="form-auth" autocomplete="on" novalidate>
+    <div class="field" id="f-name" hidden>
+      <label for="in-name">الاسم</label>
+      <input id="in-name" name="name" type="text" placeholder="اسمك اللي هيظهر للناس" autocomplete="name" />
+    </div>
+    <div class="field" id="f-username" hidden>
+      <label for="in-username">اسم المستخدم</label>
+      <div class="field-prefix">
+        <span>@</span>
+        <input id="in-username" name="username" type="text" placeholder="username" dir="ltr" autocomplete="username" inputmode="latin" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="in-email">الإيميل</label>
+      <input id="in-email" name="email" type="email" placeholder="name@example.com" dir="ltr" autocomplete="email" inputmode="email" />
+    </div>
+    <div class="field">
+      <label for="in-password">الباسورد</label>
+      <div class="field-eye">
+        <input id="in-password" name="password" type="password" placeholder="٦ حروف على الأقل" dir="ltr" autocomplete="current-password" />
+        <button type="button" class="eye" id="btn-eye" aria-label="إظهار الباسورد">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" />
+            <circle cx="12" cy="12" r="2.6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="alert" id="auth-error" hidden></div>
+    <div class="alert ok" id="auth-notice" hidden></div>
+
+    <button class="btn-primary" id="btn-submit" type="submit">
+      <span class="btn-label">دخول</span>
+      <span class="spinner" hidden></span>
+    </button>
+    <p class="terms">بالدخول أنت موافق على شروط الاستخدام وسياسة الخصوصية.</p>
+  </form>
+</section>
+
+<section class="screen app" id="screen-app" hidden>
+  <header class="topbar" id="topbar">
+    <div class="topbar-brand">
+      <svg class="mini-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M9 2.8h6a1 1 0 0 1 0 2h-.6v5.4l3 2.6a1 1 0 0 1-.7 1.7h-3.6v5.4a.8.8 0 0 1-1.6 0v-5.4H7.9a1 1 0 0 1-.7-1.7l3-2.6V4.8H9a1 1 0 0 1 0-2z"/>
+      </svg>
+      <span>دبّوس</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btn-top-search" aria-label="بحث" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+        </svg>
+      </button>
+      <button class="avatar sm" id="btn-top-avatar" aria-label="حسابي" type="button"><span>م</span></button>
+    </div>
+  </header>
+
+  <main class="views" id="views">
+    <section class="view is-on" data-view="home">
+      <div class="view-title">الرئيسية</div>
+      <div class="seg" id="feed-tabs">
+        <button class="seg-btn is-on" type="button" data-ftab="feed">الفيد</button>
+        <button class="seg-btn" type="button" data-ftab="discover">اكتشف</button>
+      </div>
+      <div id="discover-wrap" hidden>
+        <div class="masonry" id="discover"></div>
+        <div class="empty tall" id="discover-empty" hidden>
+          <h3>مفيش صور مستوردة لسه</h3>
+          <p>الصور اللي بتتجمع من مصادر مفتوحة هتظهر هنا لما توصل.</p>
+        </div>
+        <div class="alert" id="discover-error" hidden></div>
+        <button class="btn-ghost more-pins" id="btn-more-disc" type="button" hidden>شوف المزيد</button>
+      </div>
+      <div class="masonry" id="feed"></div>
+      <div class="empty tall" id="feed-empty" hidden>
+        <div class="empty-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 2.8h6a1 1 0 0 1 0 2h-.6v5.4l3 2.6a1 1 0 0 1-.7 1.7h-3.6v5.4a.8.8 0 0 1-1.6 0v-5.4H7.9a1 1 0 0 1-.7-1.7l3-2.6V4.8H9a1 1 0 0 1 0-2z"/>
+          </svg>
+        </div>
+        <h3>مفيش بين لسه</h3>
+        <p>محدش رفع بين لحد دلوقتي. ابدأ انت وارفع أول صورة.</p>
+        <button class="btn-primary sm" id="btn-first-pin" type="button">ارفع أول بين</button>
+      </div>
+      <div class="alert" id="feed-error" hidden></div>
+    </section>
+
+    <section class="view" data-view="search">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+        </svg>
+        <input id="in-search" type="search" placeholder="ابحث عن بين أو حساب" autocomplete="off" />
+      </div>
+      <div class="empty" id="search-idle">
+        <div class="empty-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10.5" cy="10.5" r="6.5" /><path d="M19.5 19.5 15.5 15.5" />
+          </svg>
+        </div>
+        <h3>ابحث في دبّوس</h3>
+        <p>اكتب اسم بين أو اسم حساب، والنتايج هتظهر هنا من قاعدة البيانات.</p>
+      </div>
+      <div id="search-results" hidden>
+        <div id="search-accounts" class="accounts"></div>
+        <div id="search-pins" class="masonry"></div>
+        <div class="empty" id="search-empty" hidden>
+          <h3>مفيش نتايج</h3>
+          <p>مفيش بين ولا حساب بالاسم ده. جرب كلمة تانية.</p>
+        </div>
+        <div class="alert" id="search-error" hidden></div>
+      </div>
+    </section>
+
+    <section class="view" data-view="create">
+      <div class="view-title">بين جديد</div>
+      <div class="seg wide create-seg" id="create-seg">
+        <button class="seg-btn is-on" type="button" data-cmode="upload">من معرض الصور</button>
+        <button class="seg-btn" type="button" data-cmode="ai">توليد بالذكاء</button>
+      </div>
+      <form id="form-pin" class="form" novalidate>
+        <label class="picker" id="picker">
+          <input type="file" id="in-photo" accept="image/*" hidden />
+          <div class="picker-empty" id="picker-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3.5" y="4.5" width="17" height="15" rx="3" />
+              <circle cx="9" cy="10" r="1.7" />
+              <path d="M4.5 17.5 9.6 13l3.2 2.8 2.6-2.2 4.1 3.9" />
+            </svg>
+            <span>اختار صورة من معرض الصور</span>
+          </div>
+          <img id="picker-preview" alt="" hidden />
+          <button class="picker-change" id="btn-change-photo" type="button" hidden>تغيير الصورة</button>
+        </label>
+        <div class="field">
+          <label for="in-title">عنوان (اختياري)</label>
+          <input id="in-title" type="text" placeholder="مثال: أفكار ديكور للصالة" maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="in-desc">وصف (اختياري)</label>
+          <textarea id="in-desc" rows="2" maxlength="300" placeholder="اكتب حاجة عن الصورة"></textarea>
+        </div>
+        <div class="alert" id="create-error" hidden></div>
+        <button class="btn-primary" id="btn-publish" type="submit">
+          <span class="btn-label">انشر البين</span>
+          <span class="spinner" hidden></span>
+        </button>
+      </form>
+
+      <form id="form-ai" class="form" novalidate hidden>
+        <div class="field">
+          <label>الاستايل</label>
+          <div class="ai-themes" id="ai-themes"></div>
+        </div>
+        <div class="seg wide" id="ai-size">
+          <button class="seg-btn is-on" type="button" data-asize="phone">حجم الموبايل</button>
+          <button class="seg-btn" type="button" data-asize="4k">4K</button>
+        </div>
+        <button class="btn-ghost" id="btn-ai-generate" type="button">
+          <span class="btn-label">ولّد صورة</span>
+          <span class="spinner" hidden></span>
+        </button>
+        <div class="ai-preview" id="ai-preview">
+          <div class="ai-progress" id="ai-empty">اختار استايل واضغط «ولّد صورة». الموديل المجاني بيرجع صورة كل ٤٥ ثانية، فممكن تاخد نص دقيقة.</div>
+          <img id="ai-img" alt="" hidden />
+        </div>
+        <div class="ai-note" id="ai-note" hidden></div>
+        <div class="field">
+          <label for="in-ai-title">عنوان البين</label>
+          <input id="in-ai-title" type="text" placeholder="عنوان قصير بالعربي" maxlength="80" />
+        </div>
+        <div class="alert" id="ai-error" hidden></div>
+        <button class="btn-primary" id="btn-ai-publish" type="submit">
+          <span class="btn-label">انشر البين</span>
+          <span class="spinner" hidden></span>
+        </button>
+      </form>
+    </section>
+
+    <section class="view" data-view="saved">
+      <div class="view-title">محفوظاتي</div>
+      <div id="saved-boards"></div>
+      <div class="empty tall" id="saved-empty" hidden>
+        <div class="empty-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" />
+          </svg>
+        </div>
+        <h3>مفيش محفوظات لسه</h3>
+        <p>افتح أي بين واحفظه في لوحة، وهتلاقيه هنا.</p>
+      </div>
+      <div class="alert" id="saved-error" hidden></div>
+    </section>
+
+    <section class="view" data-view="profile">
+      <div class="cover"></div>
+      <div class="profile-head">
+        <div class="avatar lg" id="profile-avatar"><span>م</span></div>
+        <div class="profile-actions">
+          <button class="btn-ghost sm" id="btn-edit" type="button">تعديل</button>
+          <button class="btn-ghost sm" id="btn-share" type="button">مشاركة</button>
+        </div>
+      </div>
+      <div class="profile-id">
+        <h2 id="profile-name">—</h2>
+        <div class="handle" id="profile-username">@—</div>
+        <p class="bio" id="profile-bio"></p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stat-followers">0</b><span>متابع</span></div>
+        <div class="stat"><b id="stat-following">0</b><span>يتابع</span></div>
+        <div class="stat"><b id="stat-pins">0</b><span>بين</span></div>
+      </div>
+      <div class="seg wide" id="profile-tabs">
+        <button class="seg-btn is-on" type="button" data-ptab="pins">البينات</button>
+        <button class="seg-btn" type="button" data-ptab="saved">المحفوظات</button>
+      </div>
+      <div class="masonry" id="my-pins"></div>
+      <button class="btn-ghost more-pins" id="btn-more-pins" type="button" hidden>شوف المزيد</button>
+      <div class="empty" id="my-pins-empty" hidden>
+        <div class="empty-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.6" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" />
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.6" /><path d="M17 13.5v7M13.5 17h7" />
+          </svg>
+        </div>
+        <h3>لسه مفيش بين</h3>
+        <p>أول بين تنشره هيظهر هنا في البروفايل.</p>
+      </div>
+      <div class="empty" id="my-saved-empty" hidden>
+        <div class="empty-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" />
+          </svg>
+        </div>
+        <h3>مفيش محفوظات</h3>
+        <p>البينات اللي هتحفظها هتظهر هنا.</p>
+      </div>
+      <div class="account">
+        <div class="account-row">
+          <span class="account-label">الإيميل</span>
+          <span class="account-value" id="account-email" dir="ltr">—</span>
+        </div>
+        <div class="account-row">
+          <span class="account-label">عضو من</span>
+          <span class="account-value" id="account-since">—</span>
+        </div>
+        <button class="btn-out" id="btn-signout" type="button">تسجيل الخروج</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab is-on" data-go="home" aria-label="الرئيسية" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5z" />
+      </svg>
+    </button>
+    <button class="tab" data-go="search" aria-label="بحث" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+      </svg>
+    </button>
+    <button class="tab create" data-go="create" aria-label="إنشاء" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    </button>
+    <button class="tab" data-go="saved" aria-label="محفوظات" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" />
+      </svg>
+    </button>
+    <button class="tab" data-go="profile" aria-label="حسابي" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8.5" r="3.7" /><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3" />
+      </svg>
+    </button>
+  </nav>
+</section>
+
+<div class="detail" id="pin-detail" hidden>
+  <div class="detail-bar">
+    <button class="icon-btn" id="btn-detail-close" type="button" aria-label="رجوع">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </button>
+    <div class="detail-actions">
+      <button class="pill danger" id="btn-detail-del" type="button" aria-label="حذف البين" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13" /><path d="M10 11v6M14 11v6" />
+        </svg>
+      </button>
+      <button class="pill" id="btn-detail-like" type="button" aria-label="إعجاب">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20z" />
+        </svg>
+        <span id="detail-likes">0</span>
+      </button>
+      <button class="btn-primary sm" id="btn-detail-save" type="button">
+        <span class="btn-label">حفظ</span>
+        <span class="spinner" hidden></span>
+      </button>
+    </div>
+  </div>
+  <div class="detail-body" id="detail-body">
+    <img id="detail-img" alt="" />
+    <div class="detail-info">
+      <h2 id="detail-title"></h2>
+      <p id="detail-desc"></p>
+      <div class="detail-author">
+        <div class="avatar sm" id="detail-avatar"><span></span></div>
+        <div class="detail-author-id">
+          <b id="detail-author-name"></b>
+          <span class="handle" id="detail-author-user"></span>
+        </div>
+      </div>
+      <div class="alert" id="detail-error" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheet-save" hidden>
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet">
+    <div class="sheet-bar"></div>
+    <h2>احفظ البين في لوحة</h2>
+    <div class="boards" id="save-boards"></div>
+    <div class="new-board">
+      <input id="in-new-board" type="text" placeholder="اسم لوحة جديدة" maxlength="40" />
+      <button class="btn-ghost sm" id="btn-create-board" type="button">إنشاء</button>
+    </div>
+    <div class="alert" id="save-error" hidden></div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheet-actions" hidden>
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet">
+    <div class="sheet-bar"></div>
+    <h2>اعمل إيه في البين ده؟</h2>
+    <div class="act-list">
+      <button class="act-btn" id="btn-act-download" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19h14"/></svg>
+        <span>تحميل الصورة</span>
+      </button>
+      <button class="act-btn" id="btn-act-share" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>
+        <span>مشاركة</span>
+      </button>
+      <button class="act-btn" id="btn-act-save" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>
+        <span>حفظ في لوحة</span>
+      </button>
+    </div>
+    <div class="alert" id="act-error" hidden></div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheet-del" hidden>
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet">
+    <div class="sheet-bar"></div>
+    <h2>تحذف البين ده؟</h2>
+    <p class="del-note">هيتشال من الفيد ومن أي لوحة محفوظ فيها. مش هينفع ترجّعه.</p>
+    <div class="alert" id="del-error" hidden></div>
+    <div class="del-actions">
+      <button class="btn-ghost" id="btn-del-cancel" type="button">إلغاء</button>
+      <button class="btn-primary" id="btn-del-confirm" type="button">
+        <span class="btn-label">حذف</span>
+        <span class="spinner" hidden></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheet-edit" hidden>
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet">
+    <div class="sheet-bar"></div>
+    <h2>تعديل البروفايل</h2>
+    <form id="form-edit" novalidate>
+      <div class="field">
+        <label for="ed-name">الاسم</label>
+        <input id="ed-name" type="text" placeholder="اسمك" />
+      </div>
+      <div class="field">
+        <label for="ed-username">اسم المستخدم</label>
+        <div class="field-prefix">
+          <span>@</span>
+          <input id="ed-username" type="text" dir="ltr" placeholder="username" inputmode="latin" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="ed-bio">نبذة</label>
+        <textarea id="ed-bio" rows="3" placeholder="اكتب سطرين عنك"></textarea>
+      </div>
+      <div class="alert" id="edit-error" hidden></div>
+      <button class="btn-primary" id="btn-save-profile" type="submit">
+        <span class="btn-label">حفظ</span>
+        <span class="spinner" hidden></span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
